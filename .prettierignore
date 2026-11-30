@@ -3,6 +3,7 @@ coverage
 node_modules
 playwright-report
 test-results
+.stryker-tmp
 package-lock.json
 *.min.js
 *.min.css
