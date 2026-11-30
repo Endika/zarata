@@ -81,7 +81,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@contexts': resolve(__dirname, './src/contexts'),
-      '@shared-kernel': resolve(__dirname, './src/shared-kernel'),
       '@apps': resolve(__dirname, './src/apps'),
     },
   },

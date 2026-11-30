@@ -15,7 +15,6 @@ const feed = (
 
 describe('RecentTrail', () => {
   it('starts empty', () => {
-    expect(new RecentTrail().isEmpty).toBe(true);
     expect(new RecentTrail().points).toEqual([]);
   });
 
@@ -62,6 +61,14 @@ describe('RecentTrail', () => {
     trail.record(SoundLevel.of(40), BUCKET_MS);
 
     expect(trail.points[0]).toBe(100);
+  });
+
+  it('measures each bucket from its own start, however late the session began', () => {
+    const trail = new RecentTrail(10);
+    trail.record(SoundLevel.of(40), 60_000);
+    trail.record(SoundLevel.of(90), 60_000 + BUCKET_MS - 1);
+
+    expect(trail.points).toEqual([90]);
   });
 
   it('shows the bucket still filling, so the line reaches now', () => {

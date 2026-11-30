@@ -7,8 +7,15 @@ import {
 } from '../SoundLevel';
 
 describe('SoundLevel', () => {
-  it('reads silence at the bottom of the dial', () => {
+  it('reads silence, and an empty frame, at the bottom of the dial', () => {
     expect(SoundLevel.fromSamples(new Float32Array(128)).db).toBe(QUIETEST_DB);
+    expect(SoundLevel.fromSamples(new Float32Array(0)).db).toBe(QUIETEST_DB);
+  });
+
+  it('reads a steady frame as its own level', () => {
+    expect(SoundLevel.fromSamples(new Float32Array(64).fill(-0.5)).db).toBe(
+      SoundLevel.fromRms(0.5).db,
+    );
   });
 
   it('never leaves the dial, however loud the input claims to be', () => {

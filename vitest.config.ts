@@ -7,14 +7,13 @@ export default defineConfig({
     include: ['src/**/__tests__/**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      include: ['src/contexts/**', 'src/shared-kernel/**'],
+      include: ['src/contexts/**'],
       reporter: ['text', 'lcov'],
     },
   },
   resolve: {
     alias: {
       '@contexts': resolve(__dirname, './src/contexts'),
-      '@shared-kernel': resolve(__dirname, './src/shared-kernel'),
       '@apps': resolve(__dirname, './src/apps'),
     },
   },

@@ -3,9 +3,6 @@ import { SoundLevel } from './SoundLevel';
 export const DEFAULT_COLUMNS = 300;
 export const BUCKET_MS = 200;
 
-/** How far back the line reaches: three hundred columns of a fifth of a second. */
-export const WINDOW_MS = DEFAULT_COLUMNS * BUCKET_MS;
-
 /**
  * The line of the last minute, and only that.
  *
@@ -47,7 +44,7 @@ export class RecentTrail {
   /** One value per column, oldest first, including the bucket still filling. */
   get points(): readonly number[] {
     return this.bucketStart === null
-      ? [...this.levels]
+      ? []
       : [...this.levels, this.bucketPeak.db];
   }
 
@@ -57,14 +54,5 @@ export class RecentTrail {
       (loudest, db) => loudest.louderOf(SoundLevel.of(db)),
       SoundLevel.silence(),
     );
-  }
-
-  /** How much of the past the line shows once it has filled. */
-  get spanMs(): number {
-    return this.columns * BUCKET_MS;
-  }
-
-  get isEmpty(): boolean {
-    return this.bucketStart === null;
   }
 }
