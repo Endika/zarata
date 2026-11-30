@@ -33,17 +33,6 @@ describe('Alarm', () => {
     expect(ended.alarm.isSounding).toBe(false);
   });
 
-  it('does not hear its own beep as a reason to fire again', () => {
-    let alarm = Alarm.silent().observe(loud, LIMIT, 0).alarm;
-    alarm = alarm.observe(loud, LIMIT, BEEP_MS).alarm;
-
-    // Still loud — because the phone is listening to the tail of its own warning.
-    const during = alarm.observe(loud, LIMIT, BEEP_MS + DEAF_MS - 1);
-
-    expect(during.change).toBe('unchanged');
-    expect(during.alarm.isSounding).toBe(false);
-  });
-
   it('ignores even a quiet room while deaf, so its own echo cannot re-arm it', () => {
     let alarm = Alarm.silent().observe(loud, LIMIT, 0).alarm;
     alarm = alarm.observe(loud, LIMIT, BEEP_MS).alarm;

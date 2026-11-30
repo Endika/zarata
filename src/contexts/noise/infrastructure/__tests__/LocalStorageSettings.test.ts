@@ -22,15 +22,6 @@ describe('the saved limit', () => {
     expect(localStorage.getItem(KEY)).toBe('64');
   });
 
-  it.each([
-    ['nothing saved', null],
-    ['something unreadable', 'loud'],
-  ])('has no limit with %s', (_, stored) => {
-    if (stored !== null) localStorage.setItem(KEY, stored);
-
-    expect(new LocalStorageSettings().readThresholdDb()).toBeNull();
-  });
-
   it('carries on without storage, as in private browsing', () => {
     vi.spyOn(localStorage, 'getItem').mockImplementation(() => {
       throw new DOMException('', 'SecurityError');

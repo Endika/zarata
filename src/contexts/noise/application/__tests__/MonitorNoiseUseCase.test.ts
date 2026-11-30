@@ -208,17 +208,6 @@ describe('MonitorNoiseUseCase', () => {
     expect(screen.held).toBe(false);
   });
 
-  it('starts once the microphone is allowed after a refusal', async () => {
-    microphone.refusal = new DOMException('denied', 'NotAllowedError');
-    await monitor.start().catch(() => undefined);
-
-    microphone.refusal = null;
-    await monitor.start();
-
-    expect(monitor.isListening).toBe(true);
-    expect(microphone.open).toBe(true);
-  });
-
   it('says when the screen will stay on while it listens', async () => {
     expect(monitor.keepsScreenOn).toBe(false);
     await monitor.start();

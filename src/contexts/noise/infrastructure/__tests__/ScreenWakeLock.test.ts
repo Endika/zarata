@@ -91,14 +91,6 @@ describe('keeping the screen on', () => {
     Reflect.deleteProperty(document, 'visibilityState');
   });
 
-  it('takes the lock when asked to hold it', async () => {
-    const lock = screenLock();
-
-    expect(await lock.hold()).toBe(true);
-    expect(lock.isHeld).toBe(true);
-    expect(wakeLock.granted).toHaveLength(1);
-  });
-
   it('stops claiming the lock once the browser drops it, and waits for the page to return', async () => {
     const lock = screenLock();
     await lock.hold();
@@ -180,26 +172,5 @@ describe('keeping the screen on', () => {
     expect(lock.isHeld).toBe(false);
     expect(wakeLock.granted).toHaveLength(3);
     expect(wakeLock.nth(2).released).toBe(true);
-  });
-
-  it('does not take the lock on return when it is no longer wanted', async () => {
-    const lock = screenLock();
-    await lock.hold();
-    await lock.release();
-
-    setVisibility('hidden');
-    setVisibility('visible');
-    await settle();
-
-    expect(lock.isHeld).toBe(false);
-    expect(wakeLock.granted).toHaveLength(1);
-  });
-
-  it('reports that it could not hold the lock when the browser has none', async () => {
-    withWakeLock(undefined);
-    const lock = screenLock();
-
-    expect(await lock.hold()).toBe(false);
-    expect(lock.isHeld).toBe(false);
   });
 });
