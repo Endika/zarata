@@ -25,7 +25,6 @@
 
     "paths": {
       "@contexts/*": ["./src/contexts/*"],
-      "@shared-kernel/*": ["./src/shared-kernel/*"],
       "@shared-infrastructure/*": ["./src/shared-infrastructure/*"],
       "@apps/*": ["./src/apps/*"]
     },

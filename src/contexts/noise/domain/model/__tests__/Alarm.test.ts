@@ -44,6 +44,17 @@ describe('Alarm', () => {
     expect(during.alarm.isSounding).toBe(false);
   });
 
+  it('ignores even a quiet room while deaf, so its own echo cannot re-arm it', () => {
+    let alarm = Alarm.silent().observe(loud, LIMIT, 0).alarm;
+    alarm = alarm.observe(loud, LIMIT, BEEP_MS).alarm;
+    alarm = alarm.observe(quiet, LIMIT, BEEP_MS + 1).alarm;
+    alarm = alarm.observe(quiet, LIMIT, BEEP_MS + 2).alarm;
+
+    expect(alarm.observe(loud, LIMIT, BEEP_MS + DEAF_MS - 1).change).toBe(
+      'unchanged',
+    );
+  });
+
   it('will not fire again until the room has clearly dropped', () => {
     let alarm = Alarm.silent().observe(loud, LIMIT, 0).alarm;
     alarm = alarm.observe(loud, LIMIT, BEEP_MS).alarm;
@@ -62,10 +73,14 @@ describe('Alarm', () => {
   it('fires again once the room is quiet and gets loud once more', () => {
     let alarm = Alarm.silent().observe(loud, LIMIT, 0).alarm;
     alarm = alarm.observe(loud, LIMIT, BEEP_MS).alarm;
-    alarm = alarm.observe(loud, LIMIT, BEEP_MS + DEAF_MS).alarm;
-    alarm = alarm.observe(quiet, LIMIT, 2000).alarm;
+    const waiting = alarm.observe(loud, LIMIT, BEEP_MS + DEAF_MS);
+    const rearmed = waiting.alarm.observe(quiet, LIMIT, 2000);
 
-    expect(alarm.observe(loud, LIMIT, 3000).change).toBe('started');
+    expect([waiting.change, rearmed.change]).toEqual([
+      'unchanged',
+      'unchanged',
+    ]);
+    expect(rearmed.alarm.observe(loud, LIMIT, 3000).change).toBe('started');
   });
 
   it('does not stutter when the noise sits on the line', () => {
