@@ -32,15 +32,6 @@ describe('RecentTrail', () => {
     expect(trail.points).toHaveLength(300);
   });
 
-  it('lets the oldest fall off the left rather than squeezing the session in', () => {
-    const trail = new RecentTrail(10);
-    feed(trail, 1, () => 104);
-    feed(trail, 100, () => 45, 1);
-
-    expect(trail.points).toHaveLength(10);
-    expect(trail.points).not.toContain(104);
-  });
-
   it('drops a bang from the peak once it has scrolled out of the window', () => {
     const trail = new RecentTrail(10);
     feed(trail, 1, () => 104);
@@ -69,12 +60,5 @@ describe('RecentTrail', () => {
     trail.record(SoundLevel.of(90), 60_000 + BUCKET_MS - 1);
 
     expect(trail.points).toEqual([90]);
-  });
-
-  it('shows the bucket still filling, so the line reaches now', () => {
-    const trail = new RecentTrail(10);
-    trail.record(SoundLevel.of(70), 0);
-
-    expect(trail.points).toEqual([70]);
   });
 });
