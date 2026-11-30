@@ -8,20 +8,24 @@ import { MonitorNoiseUseCase } from '../MonitorNoiseUseCase';
 class FakeMicrophone {
   private onFrame: ((frame: SampleFrame) => void) | null = null;
   open = false;
+  listens = 0;
   refusal: Error | null = null;
+  /** Opens, then fails while wiring up the audio graph. */
+  failsAfterOpening = false;
 
   async listen(onFrame: (frame: SampleFrame) => void): Promise<void> {
     if (this.refusal) throw this.refusal;
+    this.listens += 1;
     this.onFrame = onFrame;
     this.open = true;
+    if (this.failsAfterOpening) throw new Error('no audio context');
   }
 
   stop(): void {
     this.open = false;
-    this.onFrame = null;
   }
 
-  /** A frame whose root mean square is `rms`, which is all the domain looks at. */
+  /** A frame whose root mean square is `rms`; one already queued still arrives after stop. */
   hear(rms: number): void {
     this.onFrame?.(new Float32Array(64).fill(rms));
   }
@@ -122,6 +126,26 @@ describe('MonitorNoiseUseCase', () => {
     expect(siren.sounding).toBe(false);
   });
 
+  it('ignores a second start while it already listens', async () => {
+    await monitor.start();
+    microphone.hear(0.5);
+    clock.ms = 1000;
+
+    await monitor.start();
+    microphone.hear(0.5);
+
+    expect(microphone.listens).toBe(1);
+    expect(seen.at(-1)?.trail).toHaveLength(2);
+  });
+
+  it('closes a microphone that opened and then failed', async () => {
+    microphone.failsAfterOpening = true;
+
+    await expect(monitor.start()).rejects.toThrow('no audio context');
+
+    expect(microphone.open).toBe(false);
+  });
+
   it('silences the siren without being asked twice', async () => {
     monitor.setThreshold(Threshold.of(60));
     await monitor.start();
@@ -133,8 +157,9 @@ describe('MonitorNoiseUseCase', () => {
     expect(siren.sounding).toBe(false);
   });
 
-  it('remembers the limit for next time', () => {
+  it('remembers the limit for next time, and shows it at once', () => {
     monitor.setThreshold(Threshold.of(72));
+    expect(seen.at(-1)?.threshold.db).toBe(72);
 
     const later = new MonitorNoiseUseCase(
       microphone,
@@ -160,9 +185,12 @@ describe('MonitorNoiseUseCase', () => {
     expect(seen.at(-1)?.trail).toHaveLength(1);
   });
 
-  it('says nothing once stopped, whatever the microphone does', async () => {
+  it('falls silent once stopped, whatever the microphone still sends', async () => {
+    monitor.setThreshold(Threshold.of(60));
     await monitor.start();
+    microphone.hear(0.5);
     await monitor.stop();
+    expect(siren.sounding).toBe(false);
     seen = [];
 
     microphone.hear(0.5);
@@ -192,6 +220,7 @@ describe('MonitorNoiseUseCase', () => {
   });
 
   it('says when the screen will stay on while it listens', async () => {
+    expect(monitor.keepsScreenOn).toBe(false);
     await monitor.start();
 
     expect(monitor.keepsScreenOn).toBe(true);

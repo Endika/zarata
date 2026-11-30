@@ -77,7 +77,6 @@ export class MonitorNoiseUseCase implements MonitorNoisePort {
   }
 
   async stop(): Promise<void> {
-    if (!this.listening) return;
     this.listening = false;
     this.microphone.stop();
     this.siren.stop();

@@ -2,9 +2,8 @@ import {
   LOUDEST_DB,
   QUIETEST_DB,
 } from '@contexts/noise/domain/model/SoundLevel';
+import { CX, CY, fractionAtPointer } from './dial';
 
-const CX = 150;
-const CY = 150;
 const R = 118;
 const ARC_LENGTH = Math.PI * R;
 
@@ -12,21 +11,6 @@ const ARC_LENGTH = Math.PI * R;
 const pointAt = (fraction: number): { x: number; y: number } => {
   const angle = Math.PI + fraction * Math.PI;
   return { x: CX + R * Math.cos(angle), y: CY + R * Math.sin(angle) };
-};
-
-/**
- * A pointer's position on the dial, as a fraction.
- *
- * The arc is a couple of millimetres wide and a thumb is not, so the whole half-disc
- * answers: touch anywhere and the mark goes to that angle.
- */
-export const fractionAtPointer = (x: number, y: number): number => {
-  const dx = x - CX;
-  const dy = y - CY;
-  // Below the dial there is no angle to read: pi and minus pi meet exactly at the quiet
-  // end, so a thumb one pixel low would jump to the loud end. Side decides it instead.
-  if (dy >= 0) return dx < 0 ? 0 : 1;
-  return Math.min(1, Math.max(0, (Math.atan2(dy, dx) + Math.PI) / Math.PI));
 };
 
 export const gaugeMarkup = (): string => {

@@ -1,5 +1,6 @@
 /** What to tell someone whose microphone would not open, from what the browser threw. */
 export const microphoneProblem = (error: unknown): string => {
+  // Stryker disable next-line StringLiteral: any name outside the cases below reads the same
   const name = error instanceof Error ? error.name : '';
   switch (name) {
     case 'NotAllowedError':
