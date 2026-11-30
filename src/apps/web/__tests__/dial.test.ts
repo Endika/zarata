@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fractionAtPointer } from '../gauge';
+import { fractionAtPointer } from '../dial';
 
 describe('the dial', () => {
   it('reads the left end as the quiet end', () => {
@@ -22,5 +22,6 @@ describe('the dial', () => {
   it('never leaves the dial when the thumb slides off it', () => {
     expect(fractionAtPointer(-500, 400)).toBe(0);
     expect(fractionAtPointer(900, 400)).toBe(1);
+    expect(fractionAtPointer(150, 400)).toBe(1);
   });
 });

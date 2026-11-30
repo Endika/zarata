@@ -18,8 +18,12 @@ class FakeWakeLock {
   readonly granted: FakeSentinel[] = [];
   private held: (() => void) | null = null;
   holdNext = false;
+  denied = false;
 
-  request(): Promise<FakeSentinel> {
+  request(type: string): Promise<FakeSentinel> {
+    if (type !== 'screen' || this.denied) {
+      return Promise.reject(new DOMException('', 'NotAllowedError'));
+    }
     const sentinel = new FakeSentinel();
     this.granted.push(sentinel);
     if (!this.holdNext) return Promise.resolve(sentinel);
@@ -95,14 +99,43 @@ describe('keeping the screen on', () => {
     expect(wakeLock.granted).toHaveLength(1);
   });
 
-  it('stops claiming the lock once the browser drops it', async () => {
+  it('stops claiming the lock once the browser drops it, and waits for the page to return', async () => {
     const lock = screenLock();
     await lock.hold();
 
-    setVisibility('hidden');
     await wakeLock.nth(0).release();
+    setVisibility('hidden');
+    await settle();
 
     expect(lock.isHeld).toBe(false);
+    expect(wakeLock.granted).toHaveLength(1);
+  });
+
+  it('keeps the lock it holds when an older one reports its release late', async () => {
+    const lock = screenLock();
+    await lock.hold();
+    await lock.release();
+    await lock.hold();
+
+    wakeLock.nth(0).dispatchEvent(new Event('release'));
+
+    expect(lock.isHeld).toBe(true);
+  });
+
+  it('takes nothing on a page return before it was ever asked to hold', async () => {
+    screenLock();
+
+    setVisibility('hidden');
+    setVisibility('visible');
+    await settle();
+
+    expect(wakeLock.granted).toHaveLength(0);
+  });
+
+  it('reports that it could not hold the lock when the browser refuses', async () => {
+    wakeLock.denied = true;
+
+    expect(await screenLock().hold()).toBe(false);
   });
 
   it('takes it again when the page comes back while still wanted', async () => {

@@ -6,6 +6,7 @@ export class LocalStorageSettings implements SettingsPort {
   readThresholdDb(): number | null {
     try {
       const stored = localStorage.getItem(KEY);
+      // Stryker disable next-line ConditionalExpression: parseFloat reads a missing value as NaN, so null too
       if (stored === null) return null;
       const db = Number.parseFloat(stored);
       return Number.isFinite(db) ? db : null;

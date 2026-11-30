@@ -42,13 +42,12 @@ export class ScreenWakeLock implements ScreenLockPort {
   }
 
   private async acquire(): Promise<void> {
-    if (!('wakeLock' in navigator)) return;
     let sentinel: WakeLockSentinel;
     try {
       sentinel = await navigator.wakeLock.request('screen');
     } catch {
-      // Denied by the browser — low battery, or a policy. The meter still works; the
-      // screen will simply dim as it normally would, and hold() tells the UI so.
+      // Denied by the browser — low battery, a policy, or no Wake Lock API at all. The meter
+      // still works; the screen will simply dim as it normally would, and hold() says so.
       return;
     }
     // release() was called while the browser was still granting it.
