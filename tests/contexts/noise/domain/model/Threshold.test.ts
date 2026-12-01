@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { LOUDEST_DB, SoundLevel } from '../SoundLevel';
-import { REARM_MARGIN_DB, Threshold } from '../Threshold';
+import {
+  LOUDEST_DB,
+  SoundLevel,
+} from '@contexts/noise/domain/model/SoundLevel';
+import {
+  REARM_MARGIN_DB,
+  Threshold,
+} from '@contexts/noise/domain/model/Threshold';
 
 describe('Threshold', () => {
   it('turns a position on the dial into a limit and back', () => {

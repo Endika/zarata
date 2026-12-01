@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { BUCKET_MS, RecentTrail } from '../RecentTrail';
-import { SoundLevel } from '../SoundLevel';
+import {
+  BUCKET_MS,
+  RecentTrail,
+} from '@contexts/noise/domain/model/RecentTrail';
+import { SoundLevel } from '@contexts/noise/domain/model/SoundLevel';
 
 const feed = (
   trail: RecentTrail,

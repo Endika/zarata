@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { microphoneProblem } from '../microphoneProblem';
+import { microphoneProblem } from '@apps/web/microphoneProblem';
 
 const thrown = (name: string): DOMException => new DOMException('', name);
 

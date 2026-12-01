@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { Alarm, BEEP_MS, DEAF_MS } from '../Alarm';
-import { SoundLevel } from '../SoundLevel';
-import { REARM_MARGIN_DB, Threshold } from '../Threshold';
+import { Alarm, BEEP_MS, DEAF_MS } from '@contexts/noise/domain/model/Alarm';
+import { SoundLevel } from '@contexts/noise/domain/model/SoundLevel';
+import {
+  REARM_MARGIN_DB,
+  Threshold,
+} from '@contexts/noise/domain/model/Threshold';
 
 const LIMIT = Threshold.of(85);
 const loud = SoundLevel.of(90);

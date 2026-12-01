@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { BEEP_MS } from '../../domain/model/Alarm';
-import { Threshold } from '../../domain/model/Threshold';
-import type { Reading } from '../../domain/ports/in/MonitorNoisePort';
-import type { SampleFrame } from '../../domain/ports/out/MicrophonePort';
-import { MonitorNoiseUseCase } from '../MonitorNoiseUseCase';
+import { BEEP_MS } from '@contexts/noise/domain/model/Alarm';
+import { Threshold } from '@contexts/noise/domain/model/Threshold';
+import type { Reading } from '@contexts/noise/domain/ports/in/MonitorNoisePort';
+import type { SampleFrame } from '@contexts/noise/domain/ports/out/MicrophonePort';
+import { MonitorNoiseUseCase } from '@contexts/noise/application/MonitorNoiseUseCase';
 
 class FakeMicrophone {
   private onFrame: ((frame: SampleFrame) => void) | null = null;
