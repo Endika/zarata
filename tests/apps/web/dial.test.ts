@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fractionAtPointer } from '../dial';
+import { fractionAtPointer } from '@apps/web/dial';
 
 describe('the dial', () => {
   it('reads the left end as the quiet end', () => {

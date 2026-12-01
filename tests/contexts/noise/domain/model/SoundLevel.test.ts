@@ -4,7 +4,7 @@ import {
   LOUDEST_DB,
   QUIETEST_DB,
   SoundLevel,
-} from '../SoundLevel';
+} from '@contexts/noise/domain/model/SoundLevel';
 
 describe('SoundLevel', () => {
   it('reads silence, and an empty frame, at the bottom of the dial', () => {

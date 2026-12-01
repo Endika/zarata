@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { LocalStorageSettings } from '../LocalStorageSettings';
+import { LocalStorageSettings } from '@contexts/noise/infrastructure/LocalStorageSettings';
 
 // The key is a contract with every limit already saved on someone's phone.
 const KEY = 'zarata.threshold-db';

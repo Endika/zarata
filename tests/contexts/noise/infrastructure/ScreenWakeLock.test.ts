@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ScreenWakeLock } from '../ScreenWakeLock';
+import { ScreenWakeLock } from '@contexts/noise/infrastructure/ScreenWakeLock';
 
 class FakeSentinel extends EventTarget {
   released = false;
