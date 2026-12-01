@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.6](https://github.com/Endika/zarata/compare/v0.6.5...v0.6.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump glob override to 14 and cross-spawn to 7.1 ([2d1bdc1](https://github.com/Endika/zarata/commit/2d1bdc159161016e668a937c99fa42ed9f562964))
+
 ## [0.6.5](https://github.com/Endika/zarata/compare/v0.6.4...v0.6.5) (2026-11-23)
 
 
