@@ -1,6 +1,5 @@
 # zarata
 
-[![CI](https://github.com/Endika/zarata/actions/workflows/ci.yml/badge.svg)](https://github.com/Endika/zarata/actions/workflows/ci.yml)
 [![Licence](https://img.shields.io/badge/licence-MIT-yellow)](LICENSE)
 
 A sound level meter that lives in your phone. Watch the noise, drag a limit onto the dial,
