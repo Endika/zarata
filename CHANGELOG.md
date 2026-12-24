@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.7](https://github.com/Endika/zarata/compare/v0.6.6...v0.6.7) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** bump ws to clear its memory exhaustion advisory ([fe1e25b](https://github.com/Endika/zarata/commit/fe1e25b85182a8bbf9e30472cb005dacc9484773))
+
 ## [0.6.6](https://github.com/Endika/zarata/compare/v0.6.5...v0.6.6) (2026-12-01)
 
 
