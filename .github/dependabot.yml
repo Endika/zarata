@@ -12,7 +12,7 @@ updates:
       security-npm:
         applies-to: security-updates
         patterns:
-          - "*"
+          - '*'
         update-types:
           - minor
           - patch
@@ -21,10 +21,6 @@ updates:
         patterns:
           - 'vitest'
           - '@vitest/*'
-      typescript-eslint:
-        applies-to: version-updates
-        patterns:
-          - '@typescript-eslint/*'
       minor-and-patch:
         applies-to: version-updates
         update-types:
@@ -42,7 +38,7 @@ updates:
       security-actions:
         applies-to: security-updates
         patterns:
-          - "*"
+          - '*'
         update-types:
           - minor
           - patch
