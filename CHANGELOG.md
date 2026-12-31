@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.8](https://github.com/Endika/zarata/compare/v0.6.7...v0.6.8) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump dev dependencies to clear security advisories ([0bfa907](https://github.com/Endika/zarata/commit/0bfa907f5808b557540b2152b2f840ad1ad20bb6))
+
 ## [0.6.7](https://github.com/Endika/zarata/compare/v0.6.6...v0.6.7) (2026-12-24)
 
 
